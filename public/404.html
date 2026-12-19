@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drupal-coder — Перенаправление</title>
+    <script>
+      (function () {
+        var l = window.location;
+        var base = l.pathname.split('/').slice(0, 2).join('/') + '/';
+        l.replace(l.protocol + '//' + l.host + base + (l.search || '') + (l.hash || ''));
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Перенаправление...</p>
+  </body>
+</html>
