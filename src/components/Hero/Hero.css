@@ -1,0 +1,187 @@
+/* Первый экран с фоновым видео и статистикой */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 52px 0 64px;
+    color: #fff;
+    background: var(--dark-bg);
+}
+
+.hero__media {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.hero__video {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-50%, -50%);
+    filter: blur(2px) saturate(0.7);
+}
+
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 22% 52%, rgba(255, 255, 255, 0.07) 0 180px, transparent 181px), linear-gradient(180deg, rgba(4, 6, 19, 0.78), rgba(4, 6, 19, 0.72) 55%, rgba(4, 6, 19, 0.86));
+}
+
+.hero__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+.hero__content {
+    text-align: center;
+}
+
+.hero__title {
+    max-width: 480px;
+    margin: 0 auto 18px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: #fff;
+}
+
+.hero__subtitle {
+    max-width: 440px;
+    margin: 0 auto 36px;
+    font-size: 14px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.hero__cta {
+    min-width: 220px;
+    padding: 18px 36px;
+    color: #fff;
+    border-color: var(--accent);
+}
+
+.hero__cta:hover, .hero__cta:focus-visible {
+    color: #fff;
+    background: var(--accent);
+}
+
+.hero__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 18px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hero__stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 82px;
+    padding-left: 16px;
+    border-left: 3px solid var(--accent);
+}
+
+.hero__stat-head {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.hero__stat-val {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.hero__stat.is-featured .hero__stat-val {
+    font-size: 40px;
+}
+
+.hero__cup {
+    display: block;
+    width: 44px;
+    height: auto;
+    margin-bottom: 4px;
+}
+
+.hero__stat-desc {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.35;
+    color: rgba(255, 255, 255, 0.72);
+}
+
+/* Планшет */
+@media (min-width: 768px) {
+    .hero {
+        padding: 76px 0 88px;
+    }
+
+    .hero__title {
+        font-size: 40px;
+    }
+
+    .hero__subtitle {
+        font-size: 16px;
+    }
+
+    .hero__stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 40px 28px;
+    }
+
+    .hero__stat.is-featured .hero__stat-val {
+        font-size: 48px;
+    }
+
+    .hero__cup {
+        width: 56px;
+    }
+}
+
+/* Десктоп */
+@media (min-width: 992px) {
+    .hero {
+        display: flex;
+        align-items: center;
+        min-height: 640px;
+        padding: 150px 0 110px;
+    }
+
+    .hero__inner {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 48px;
+    }
+
+    .hero__content {
+        flex: 0 0 46%;
+        text-align: left;
+    }
+
+    .hero__title {
+        margin: 0 0 22px;
+        font-size: 48px;
+    }
+
+    .hero__subtitle {
+        margin: 0 0 44px;
+        font-size: 18px;
+    }
+
+    .hero__stats {
+        flex: 1;
+        gap: 64px 28px;
+        padding-top: 24px;
+    }
+}
