@@ -1,0 +1,91 @@
+/* Секция компетенций */
+
+.competencies {
+    background: #fff;
+}
+
+.competencies__header {
+    max-width: 600px;
+    margin-bottom: 40px;
+}
+
+.competencies__title {
+    text-align: left;
+    margin-bottom: 16px;
+}
+
+.competencies__subtitle {
+    max-width: 500px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--muted);
+}
+
+.competencies__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 20px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.competencies__icon-wrap {
+    position: relative;
+    display: inline-flex;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 16px;
+}
+
+.competencies__icon-wrap::before {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: -16px;
+    width: 48px;
+    height: 44px;
+    background: linear-gradient(rgba(241, 77, 52, 0.08), rgba(241, 77, 52, 0.08)) 0 26px / 16px 16px no-repeat, linear-gradient(rgba(241, 77, 52, 0.12), rgba(241, 77, 52, 0.12)) 16px 12px / 14px 14px no-repeat, linear-gradient(rgba(241, 77, 52, 0.09), rgba(241, 77, 52, 0.09)) 28px 24px / 16px 16px no-repeat;
+}
+
+.competencies__icon-wrap img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.competencies__text {
+    max-width: 215px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--muted);
+}
+
+/* Планшет */
+@media (min-width: 768px) {
+    .competencies__header {
+        margin-bottom: 52px;
+    }
+
+    .competencies__subtitle {
+        font-size: 16px;
+    }
+
+    .competencies__grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 48px 28px;
+    }
+
+    .competencies__icon-wrap {
+        width: 81px;
+        height: 81px;
+    }
+
+    .competencies__text {
+        font-size: 15px;
+    }
+}
