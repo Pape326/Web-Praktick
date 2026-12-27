@@ -1,0 +1,153 @@
+/* Секция экспертизы в Drupal */
+
+.expertise {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding: 120px 0 0;
+    color: #fff;
+    background: radial-gradient(circle at 92% 72%, rgba(255, 255, 255, 0.055) 0 210px, transparent 211px), linear-gradient(254deg, rgba(255, 255, 255, 0.08) -114%, rgba(4, 6, 19, 0) 58%), var(--dark-bg);
+}
+
+.expertise__content {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 36px;
+}
+
+.expertise__title {
+    text-align: left;
+    color: #fff;
+    margin-bottom: 32px;
+}
+
+.expertise__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.expertise__item {
+    min-height: 64px;
+    padding: 4px 0 4px 16px;
+    border-left: 3px solid var(--accent);
+}
+
+.expertise__text {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.expertise__link {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(241, 77, 52, 0.5);
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.expertise__link:hover, .expertise__link:focus-visible {
+    color: #ff7a64;
+    border-bottom-color: #ff7a64;
+}
+
+.expertise__laptop-wrap {
+    position: relative;
+    z-index: 2;
+    padding-right: 24px;
+    pointer-events: none;
+}
+
+.expertise__laptop-wrap img {
+    display: block;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    margin-left: -18px;
+}
+
+/* Небольшие экраны */
+@media (min-width: 576px) {
+    .expertise__list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 32px;
+    }
+}
+
+/* Планшет */
+@media (min-width: 768px) {
+    .expertise {
+        padding-top: 170px;
+    }
+
+    .expertise__title {
+        margin-bottom: 42px;
+    }
+
+    .expertise__text {
+        font-size: 15px;
+    }
+}
+
+/* Десктоп */
+@media (min-width: 992px) {
+    .expertise {
+        overflow-x: clip;
+        overflow-y: visible;
+        min-height: 620px;
+        padding: 256px 0 112px;
+    }
+
+    .expertise__content {
+        width: 50%;
+        max-width: 540px;
+        margin: 0 0 0 auto;
+    }
+
+    .expertise__title {
+        margin-bottom: 46px;
+    }
+
+    .expertise__list {
+        gap: 36px 28px;
+    }
+
+    .expertise__text {
+        font-size: 16px;
+    }
+
+    .expertise__laptop-wrap {
+        position: absolute;
+        inset: auto auto -34px 0;
+        width: 48%;
+        max-width: 680px;
+        padding-right: 0;
+    }
+
+    .expertise__laptop-wrap img {
+        max-width: 640px;
+        margin-left: -130px;
+    }
+}
+
+/* Широкий экран */
+@media (min-width: 1200px) {
+    .expertise {
+        min-height: 650px;
+        padding: 270px 0 124px;
+    }
+
+    .expertise__laptop-wrap {
+        bottom: -36px;
+        max-width: 740px;
+    }
+
+    .expertise__laptop-wrap img {
+        max-width: 700px;
+        margin-left: -110px;
+    }
+}
