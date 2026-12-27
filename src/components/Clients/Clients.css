@@ -1,0 +1,94 @@
+/* Карусель логотипов клиентов */
+
+.clients {
+	overflow: hidden;
+}
+
+.clients__title {
+	margin-bottom: 12px;
+}
+
+.clients__subtitle {
+	max-width: 620px;
+	margin: 0 auto 32px;
+	text-align: center;
+	font-size: 14px;
+	color: var(--muted);
+}
+
+.clients__marquee {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	overflow: hidden;
+}
+
+.clients__track {
+	display: flex;
+	gap: 14px;
+	width: max-content;
+}
+
+.clients__track--left {
+	animation: marqueeLeft 34s linear infinite;
+}
+
+.clients__track--right {
+	animation: marqueeRight 38s linear infinite;
+}
+
+.clients__marquee:hover .clients__track {
+	animation-play-state: paused;
+}
+
+.clients__tile {
+	flex: 0 0 180px;
+	height: 92px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: #fff;
+	border: 1px solid var(--border);
+	border-radius: 5px;
+}
+
+.clients__logo {
+	max-width: 100%;
+	max-height: 44px;
+	object-fit: contain;
+}
+
+@keyframes marqueeLeft {
+	from {
+		transform: translateX(0);
+	}
+
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@keyframes marqueeRight {
+	from {
+		transform: translateX(-50%);
+	}
+
+	to {
+		transform: translateX(0);
+	}
+}
+
+/* Планшет */
+@media (min-width: 768px) {
+	.clients__tile {
+		flex: 0 0 240px;
+		height: 112px;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.clients__track {
+		animation: none;
+	}
+}
