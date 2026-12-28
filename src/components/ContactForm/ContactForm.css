@@ -1,0 +1,122 @@
+/* Общая форма обратной связи (футер и модальное окно) */
+
+.cform {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: 100%;
+}
+
+.cform__input {
+	width: 100%;
+	padding: 14px 16px;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	border-radius: 5px;
+	background: transparent;
+	color: #fff;
+	font-size: 14px;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cform__input::placeholder {
+	color: rgba(255, 255, 255, 0.72);
+}
+
+.cform__input:focus {
+	outline: none;
+	border-color: var(--accent);
+	box-shadow: 0 0 0 2px rgba(241, 77, 52, 0.25);
+}
+
+.cform__textarea {
+	min-height: 96px;
+	resize: vertical;
+}
+
+.cform--modal .cform__input {
+	border-color: #d6dbe6;
+	background: #f8f9fc;
+	color: var(--dark);
+}
+
+.cform--modal .cform__input::placeholder {
+	color: #6b7488;
+}
+
+.cform--modal .cform__input:focus {
+	background: #fff;
+}
+
+.cform__consent {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 4px 0;
+	font-size: 12px;
+	line-height: 1.4;
+	color: rgba(255, 255, 255, 0.78);
+	cursor: pointer;
+}
+
+.cform__consent input {
+	flex: 0 0 18px;
+	width: 18px;
+	height: 18px;
+	margin: 1px 0 0;
+	accent-color: var(--accent);
+}
+
+.cform--modal .cform__consent {
+	color: var(--muted);
+}
+
+.cform__msg {
+	padding: 10px 12px;
+	border-radius: 5px;
+	font-size: 13px;
+	line-height: 1.4;
+}
+
+.cform__msg--err {
+	background: rgba(241, 77, 52, 0.14);
+	border: 1px solid var(--accent);
+	color: #ffb8ac;
+}
+
+.cform--modal .cform__msg--err {
+	background: #fff2f0;
+	color: #b32610;
+}
+
+.cform__msg--ok {
+	background: rgba(34, 197, 94, 0.14);
+	border: 1px solid #22c55e;
+	color: #bbf7d0;
+}
+
+.cform--modal .cform__msg--ok {
+	background: #f0fdf4;
+	border-color: #16a34a;
+	color: #166534;
+}
+
+.cform__submit {
+	width: 100%;
+	min-height: 50px;
+	margin-top: 4px;
+}
+
+.cform__spinner {
+	width: 16px;
+	height: 16px;
+	border: 2px solid rgba(255, 255, 255, 0.35);
+	border-top-color: #fff;
+	border-radius: 50%;
+	animation: cform-spin 0.75s linear infinite;
+}
+
+@keyframes cform-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}

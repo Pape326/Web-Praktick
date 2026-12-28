@@ -1,0 +1,86 @@
+/* Аккордеон часто задаваемых вопросов */
+
+.faq__title {
+	margin-bottom: 32px;
+}
+
+.faq__list {
+	max-width: 980px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.faq__item {
+	border: 2px solid transparent;
+	border-radius: 3px;
+	transition: border-color 0.2s ease;
+}
+
+.faq__item--open {
+	border-color: var(--accent);
+}
+
+.faq__heading {
+	margin: 0;
+}
+
+.faq__trigger {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	width: 100%;
+	padding: 12px 16px;
+	background: transparent;
+	border: none;
+	text-align: left;
+	font: inherit;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.38;
+	color: var(--dark);
+	cursor: pointer;
+}
+
+.faq__trigger:hover, .faq__item--open .faq__trigger, .faq__item--open .faq__num {
+	color: var(--accent);
+}
+
+.faq__num {
+	flex: 0 0 24px;
+	font-size: 12px;
+	color: #8b93a7;
+	padding-top: 2px;
+}
+
+.faq__panel {
+	display: grid;
+	grid-template-rows: 0fr;
+	opacity: 0;
+	transition: grid-template-rows 0.28s ease, opacity 0.25s ease;
+}
+
+.faq__item--open .faq__panel {
+	grid-template-rows: 1fr;
+	opacity: 1;
+}
+
+.faq__panel-inner {
+	overflow: hidden;
+}
+
+.faq__answer {
+	margin: 0;
+	padding: 0 18px 16px 48px;
+	font-size: 14px;
+	line-height: 1.55;
+	color: var(--muted);
+}
+
+/* Планшет */
+@media (min-width: 768px) {
+	.faq__trigger {
+		font-size: 17px;
+	}
+}
