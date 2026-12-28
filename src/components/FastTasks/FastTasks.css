@@ -1,0 +1,68 @@
+/* Блок быстрых задач */
+
+.fast-tasks__title {
+	max-width: 760px;
+	margin-bottom: 36px;
+}
+
+.fast-tasks__grid {
+	display: grid;
+	grid-template-columns: 1fr;
+	gap: 28px;
+}
+
+.fast-tasks__card {
+	text-align: center;
+}
+
+.fast-tasks__icon-box {
+	width: 82px;
+	height: 78px;
+	margin: 0 auto 14px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgba(241, 77, 52, 0.08);
+	border-radius: 6px;
+}
+
+.fast-tasks__icon {
+	width: 66px;
+	height: 66px;
+	object-fit: contain;
+}
+
+.fast-tasks__time {
+	margin: 0 0 6px;
+	font-size: 32px;
+	font-weight: 700;
+	color: var(--dark);
+}
+
+.fast-tasks__desc {
+	margin: 0 auto;
+	max-width: 220px;
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--muted);
+}
+
+/* Планшет */
+@media (min-width: 768px) {
+	.fast-tasks__title {
+		text-align: left;
+		margin-left: 0;
+	}
+
+	.fast-tasks__grid {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.fast-tasks__card {
+		text-align: left;
+	}
+
+	.fast-tasks__icon-box, .fast-tasks__desc {
+		margin-left: 0;
+	}
+}
